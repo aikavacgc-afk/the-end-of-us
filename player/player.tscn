@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://bpo1keeev1vwh"]
+
+[ext_resource type="Script" uid="uid://dx5je4yy87o74" path="res://player/player.gd" id="1_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://ck11voiqipyxu" path="res://assets/john/john-act.png" id="1_yw30f"]
+[ext_resource type="Texture2D" uid="uid://fnb72xif47v7" path="res://assets/john/john-idle.png" id="2_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://ca6r70ditojvk" path="res://assets/john/john-jump.png" id="3_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://be2jh52imylsj" path="res://assets/john/john-run.png" id="4_boad6"]
+[ext_resource type="Texture2D" path="res://assets/john/john-climb.png" id="5_climb"]
+[ext_resource type="Script" uid="uid://b1b0iqdclmrix" path="res://player/camera.gd" id="6_g6k8r"]
+[ext_resource type="Shader" path="res://player_flash.gdshader" id="7_flash"]
+[ext_resource type="Texture2D" path="res://assets/environment/glowing_mushroom.png" id="8_mush"]
+[ext_resource type="Texture2D" path="res://assets/environment/light_radial.png" id="9_light"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("7_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/glint_active = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6k8r"]
+atlas = ExtResource("1_yw30f")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boad6"]
+atlas = ExtResource("1_yw30f")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("1_yw30f")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0"]
+atlas = ExtResource("5_climb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1"]
+atlas = ExtResource("5_climb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2"]
+atlas = ExtResource("5_climb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3"]
+atlas = ExtResource("5_climb")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4"]
+atlas = ExtResource("5_climb")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5"]
+atlas = ExtResource("5_climb")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6"]
+atlas = ExtResource("5_climb")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7"]
+atlas = ExtResource("5_climb")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebec5"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yllr7"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb6p2"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wodsf"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7c3f"]
+atlas = ExtResource("4_boad6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjvpn"]
+atlas = ExtResource("4_boad6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7qer"]
+atlas = ExtResource("4_boad6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4c7l"]
+atlas = ExtResource("4_boad6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knn7v"]
+atlas = ExtResource("1_yw30f")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pqkx"]
+atlas = ExtResource("1_yw30f")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q7vo6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boad6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}],
+"loop": 0,
+"name": &"act",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7")
+}],
+"loop": 1,
+"name": &"climb",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg6s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ieo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebec5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yllr7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb6p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wodsf")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7c3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjvpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7qer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4c7l")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knn7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pqkx")
+}],
+"loop": 1,
+"name": &"speak",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.90, 0.72, 0.44, 1, 0.74, 0.52, 0.28, 0.85, 0.55, 0.36, 0.18, 0)
+
+[sub_resource type="CapsuleShape2D" id="RectangleShape2D_q7vo6"]
+radius = 6.0
+height = 28.0
+
+[node name="Player" type="CharacterBody2D" unique_id=229188862 groups=["player"]]
+script = ExtResource("1_qjkh3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=162962296]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_flash")
+sprite_frames = SubResource("SpriteFrames_q7vo6")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=789917888]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_q7vo6")
+
+
+[node name="WalkDust" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 15)
+emitting = false
+amount = 10
+lifetime = 0.28
+direction = Vector2(-1, -0.6)
+spread = 35.0
+gravity = Vector2(0, 180)
+initial_velocity_min = 18.0
+initial_velocity_max = 36.0
+scale_amount_min = 1.8
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_dust")
+
+
+[node name="JumpDust" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 15)
+emitting = false
+amount = 10
+lifetime = 0.35
+one_shot = true
+explosiveness = 0.92
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 28.0
+initial_velocity_max = 56.0
+scale_amount_min = 1.8
+scale_amount_max = 2.6
+color_ramp = SubResource("Gradient_dust")
+
+[node name="HeldMushroom" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(6, 2)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_mush")
+
+[node name="HeldMushroomLight" type="PointLight2D" parent="."]
+position = Vector2(6, 2)
+enabled = false
+color = Color(0.20, 1, 0.38, 1)
+energy = 1.45
+texture = ExtResource("9_light")
+texture_scale = 4.8
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=38672991]
+unique_name_in_owner = true
+position = Vector2(42, -6)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.15
+drag_right_margin = 0.15
+editor_draw_drag_margin = true
+script = ExtResource("6_g6k8r")

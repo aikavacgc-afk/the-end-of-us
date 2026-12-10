@@ -1,0 +1,1494 @@
+[gd_scene format=3 uid="uid://dfhfnoyfs0x12"]
+
+[ext_resource type="PackedScene" uid="uid://bpo1keeev1vwh" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="Shader" uid="uid://cyu077uhioxt0" path="res://crt_effect.gdshader" id="2_0xm2m"]
+[ext_resource type="Shader" path="res://foliage_sway.gdshader" id="3_foliage"]
+[ext_resource type="Script" path="res://clouds_drift.gd" id="4_clouds"]
+[ext_resource type="Texture2D" path="res://assets/environment/ground_tile.png" id="5_ground"]
+[ext_resource type="Texture2D" path="res://assets/environment/platform_small.png" id="6_plat"]
+[ext_resource type="Texture2D" path="res://assets/environment/hill_small.png" id="7_hill_s"]
+[ext_resource type="Texture2D" path="res://assets/environment/hill_medium.png" id="8_hill_m"]
+[ext_resource type="Texture2D" path="res://assets/environment/fg_tree_tall_trunk.png" id="9_trunk_l"]
+[ext_resource type="Texture2D" path="res://assets/environment/fg_tree_tall_leaves.png" id="10_leaves_l"]
+[ext_resource type="Texture2D" path="res://assets/environment/fg_tree_med_trunk.png" id="11_trunk_s"]
+[ext_resource type="Texture2D" path="res://assets/environment/fg_tree_med_leaves.png" id="12_leaves_s"]
+[ext_resource type="Texture2D" path="res://assets/environment/bush.png" id="13_bush"]
+[ext_resource type="Texture2D" path="res://assets/environment/grass_tuft.png" id="14_tuft"]
+[ext_resource type="Texture2D" path="res://assets/environment/cloud_1.png" id="15_cloud1"]
+[ext_resource type="Texture2D" path="res://assets/environment/cloud_2.png" id="16_cloud2"]
+[ext_resource type="Texture2D" path="res://assets/environment/cloud_3.png" id="17_cloud3"]
+[ext_resource type="Texture2D" path="res://assets/environment/jungle_far_mountains.png" id="18_jfm"]
+[ext_resource type="Texture2D" path="res://assets/environment/jungle_far_landmarks.png" id="19_jfl"]
+[ext_resource type="Texture2D" path="res://assets/environment/jungle_mid_trunks.png" id="20_jmt"]
+[ext_resource type="Texture2D" path="res://assets/environment/jungle_mid_leaves.png" id="20_jml"]
+[ext_resource type="Texture2D" path="res://assets/environment/jungle_undergrowth.png" id="21_jug"]
+[ext_resource type="Shader" path="res://waterfall_cascade.gdshader" id="47_wfsh"]
+[ext_resource type="Script" path="res://jungle_particles.gd" id="48_jpart"]
+[ext_resource type="Texture2D" path="res://assets/environment/distant_parrot.png" id="49_par"]
+[ext_resource type="Script" path="res://distant_parrot.gd" id="50_pargd"]
+[ext_resource type="Shader" path="res://bg_leaves_sway.gdshader" id="32_bglv"]
+[ext_resource type="Shader" path="res://sun_and_glare.gdshader" id="22_sun_sh"]
+[ext_resource type="Script" path="res://sun_glare.gd" id="23_sun_gd"]
+[ext_resource type="Shader" path="res://water.gdshader" id="24_water_sh"]
+[ext_resource type="Script" path="res://water_pool.gd" id="25_water_gd"]
+[ext_resource type="Script" path="res://lily_pad.gd" id="26_lily_gd"]
+[ext_resource type="Texture2D" path="res://assets/environment/lily_pad.png" id="27_lily_tex"]
+[ext_resource type="Texture2D" path="res://assets/environment/lily_pad_flower.png" id="58_lily_fl"]
+[ext_resource type="Texture2D" path="res://assets/environment/lily_pad_plain.png" id="59_lily_pl"]
+[ext_resource type="Texture2D" path="res://assets/environment/cliff_full.png" id="28_cliff"]
+[ext_resource type="Shader" path="res://vine_sway.gdshader" id="46_vsh"]
+[ext_resource type="Script" path="res://vine.gd" id="30_vine_gd"]
+[ext_resource type="Texture2D" path="res://assets/environment/vine.png" id="31_vine_tex"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/ground_full_terrain.png" id="33_gleft"]
+[ext_resource type="Shader" path="res://interactive_plant.gdshader" id="35_plsh"]
+[ext_resource type="Script" path="res://interactive_plant.gd" id="36_plgd"]
+[ext_resource type="Texture2D" path="res://assets/environment/plant_grass_1.png" id="37_pg1"]
+[ext_resource type="Texture2D" path="res://assets/environment/plant_grass_2.png" id="38_pg2"]
+[ext_resource type="Texture2D" path="res://assets/environment/plant_flower_red.png" id="39_pfr"]
+[ext_resource type="Texture2D" path="res://assets/environment/plant_flower_yellow.png" id="40_pfy"]
+[ext_resource type="Script" path="res://butterfly.gd" id="41_bfgd"]
+[ext_resource type="Texture2D" path="res://assets/environment/butterfly_blue.png" id="42_bfb"]
+[ext_resource type="Texture2D" path="res://assets/environment/butterfly_orange.png" id="43_bfo"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/seaweed_1.png" id="44_sw1"]
+[ext_resource type="Texture2D" path="res://assets/environment/seaweed_2.png" id="45_sw2"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/exotic_monstera.png" id="51_mon"]
+[ext_resource type="Texture2D" path="res://assets/environment/exotic_fern.png" id="52_fern"]
+[ext_resource type="Texture2D" path="res://assets/environment/exotic_red_plant.png" id="53_redp"]
+
+[ext_resource type="Script" path="res://gnat_swarm.gd" id="54_gnat"]
+[ext_resource type="Texture2D" path="res://assets/environment/reed_tall.png" id="55_rtall"]
+[ext_resource type="Texture2D" path="res://assets/environment/reed_short.png" id="56_rshort"]
+[ext_resource type="Texture2D" path="res://assets/environment/reed_blade.png" id="57_rblade"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/cliff_cave_back.png" id="60_cback"]
+[ext_resource type="Script" path="res://cave_drips.gd" id="61_cdrip"]
+[ext_resource type="Script" path="res://cave_depth.gd" id="62_cdepth"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/cliff_right_full.png" id="63_rcliff"]
+[ext_resource type="Script" path="res://suspension_bridge.gd" id="64_bridge"]
+[ext_resource type="Script" path="res://pit_fall_trigger.gd" id="65_abyss"]
+[ext_resource type="Texture2D" path="res://assets/environment/chasm_floor.png" id="66_chasm"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/pit_floor.png" id="67_pfloor"]
+[ext_resource type="Texture2D" path="res://assets/environment/cave_entrance.png" id="68_cent"]
+[ext_resource type="Script" path="res://cave_entrance.gd" id="69_cgd"]
+[ext_resource type="Texture2D" path="res://assets/environment/glowing_mushroom.png" id="70_mush"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixeloidSans.otf" id="71_font"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/cliff_right_cave_back.png" id="72_rcback"]
+[ext_resource type="Texture2D" path="res://assets/environment/pit_rock_1.png" id="73_prock1"]
+[ext_resource type="Texture2D" path="res://assets/environment/pit_rock_2.png" id="74_prock2"]
+[ext_resource type="Texture2D" path="res://assets/environment/light_radial.png" id="75_light"]
+[ext_resource type="Script" path="res://glowing_mushroom.gd" id="76_mush_gd"]
+[ext_resource type="Shader" path="res://puddle.gdshader" id="77_puddle_sh"]
+[ext_resource type="Script" path="res://puddle.gd" id="78_puddle_gd"]
+[ext_resource type="Script" path="res://pit_darkness.gd" id="79_pit_dark"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.32, 0.72, 0.96, 1, 0.55, 0.86, 0.96, 1, 0.70, 0.94, 0.85, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+width = 16
+height = 180
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_l"]
+size = Vector2(400, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_r"]
+size = Vector2(48, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(352, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_water"]
+size = Vector2(315, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lily_col"]
+size = Vector2(26, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lily_sens"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vine"]
+size = Vector2(6, 88)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("24_water_sh")
+shader_parameter/flow_speed = 0.25
+shader_parameter/top_color = Color(0.14, 0.56, 0.48, 0.90)
+shader_parameter/bottom_color = Color(0.05, 0.24, 0.23, 0.96)
+shader_parameter/foam_color = Color(0.72, 0.96, 0.88, 0.92)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sun"]
+shader = ExtResource("22_sun_sh")
+shader_parameter/camera_x = 0.0
+shader_parameter/sun_rays_intensity = 0.26
+shader_parameter/sun_glare_intensity = 0.10
+shader_parameter/green_glare_intensity = 0.09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sway_1"]
+shader = ExtResource("3_foliage")
+shader_parameter/sway_speed = 1.8
+shader_parameter/sway_strength = 1.6
+shader_parameter/phase_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sway_2"]
+shader = ExtResource("3_foliage")
+shader_parameter/sway_speed = 2.1
+shader_parameter/sway_strength = 1.4
+shader_parameter/phase_offset = 2.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sway_3"]
+shader = ExtResource("3_foliage")
+shader_parameter/sway_speed = 1.6
+shader_parameter/sway_strength = 1.5
+shader_parameter/phase_offset = 4.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bglv_4"]
+shader = ExtResource("32_bglv")
+shader_parameter/sway_speed = 1.1
+shader_parameter/sway_strength = 1.0
+shader_parameter/phase_offset = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bglv_3"]
+shader = ExtResource("32_bglv")
+shader_parameter/sway_speed = 1.3
+shader_parameter/sway_strength = 1.3
+shader_parameter/phase_offset = 2.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bglv_2"]
+shader = ExtResource("32_bglv")
+shader_parameter/sway_speed = 1.5
+shader_parameter/sway_strength = 1.6
+shader_parameter/phase_offset = 4.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bglv_1"]
+shader = ExtResource("32_bglv")
+shader_parameter/sway_speed = 1.7
+shader_parameter/sway_strength = 1.9
+shader_parameter/phase_offset = 6.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plant"]
+size = Vector2(14, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plant"]
+shader = ExtResource("35_plsh")
+shader_parameter/bend = 0.0
+shader_parameter/sway_phase = 0.0
+shader_parameter/squash = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vine"]
+shader = ExtResource("46_vsh")
+shader_parameter/swing = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_waterfall"]
+shader = ExtResource("47_wfsh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abyss"]
+size = Vector2(460, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pitfloor"]
+size = Vector2(460, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cave"]
+size = Vector2(56, 72)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_puddle_1"]
+shader = ExtResource("77_puddle_sh")
+shader_parameter/pixel_size = Vector2(34, 6)
+shader_parameter/top_color = Color(0.14, 0.56, 0.48, 0.68)
+shader_parameter/bottom_color = Color(0.05, 0.24, 0.23, 0.78)
+shader_parameter/foam_color = Color(0.72, 0.96, 0.88, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_puddle_2"]
+shader = ExtResource("77_puddle_sh")
+shader_parameter/pixel_size = Vector2(28, 6)
+shader_parameter/top_color = Color(0.14, 0.56, 0.48, 0.68)
+shader_parameter/bottom_color = Color(0.05, 0.24, 0.23, 0.78)
+shader_parameter/foam_color = Color(0.72, 0.96, 0.88, 0.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puddle_1"]
+size = Vector2(34, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puddle_2"]
+size = Vector2(28, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mush"]
+size = Vector2(22, 20)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mdck7"]
+shader = ExtResource("2_0xm2m")
+shader_parameter/curvature = 6.5
+shader_parameter/vignette_intensity = 0.25
+shader_parameter/black_lift = 0.015
+shader_parameter/chroma_aberration = 1.4
+shader_parameter/edge_fringe_intensity = 0.85
+shader_parameter/edge_sharpness = 0.35
+shader_parameter/scanline_opacity = 0.14
+shader_parameter/scanline_count = 180.0
+shader_parameter/vhs_streaks_opacity = 0.06
+shader_parameter/noise_intensity = 0.025
+shader_parameter/jitter_intensity = 0.45
+
+[node name="Main" type="Node2D" unique_id=1969456396]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -10
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyGradient" type="TextureRect" parent="ParallaxBackground/SkyLayer"]
+offset_right = 320.0
+offset_bottom = 180.0
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+
+[node name="CloudsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.06, 0.02)
+motion_mirroring = Vector2(480, 0)
+script = ExtResource("4_clouds")
+drift_speed = 5.0
+
+[node name="Cloud1" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(56, 26)
+texture = ExtResource("15_cloud1")
+
+[node name="Cloud2" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(180, 20)
+texture = ExtResource("16_cloud2")
+
+[node name="Cloud3" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(310, 32)
+texture = ExtResource("17_cloud3")
+
+[node name="Cloud4" type="Sprite2D" parent="ParallaxBackground/CloudsLayer"]
+position = Vector2(420, 22)
+texture = ExtResource("15_cloud1")
+
+[node name="FarMountainsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.06, 0.02)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Mountains" type="Sprite2D" parent="ParallaxBackground/FarMountainsLayer"]
+position = Vector2(240, 88)
+texture = ExtResource("18_jfm")
+
+[node name="FarLandmarksLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.12, 0.05)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Landmarks" type="Sprite2D" parent="ParallaxBackground/FarLandmarksLayer"]
+material = SubResource("ShaderMaterial_waterfall")
+position = Vector2(240, 88)
+texture = ExtResource("19_jfl")
+
+[node name="MidJungleLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.28, 0.10)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Trunks" type="Sprite2D" parent="ParallaxBackground/MidJungleLayer"]
+position = Vector2(240, 74)
+texture = ExtResource("20_jmt")
+
+[node name="Leaves" type="Sprite2D" parent="ParallaxBackground/MidJungleLayer"]
+material = SubResource("ShaderMaterial_bglv_2")
+position = Vector2(240, 74)
+texture = ExtResource("20_jml")
+
+[node name="Parrot1" type="Sprite2D" parent="ParallaxBackground/MidJungleLayer"]
+position = Vector2(100, 50)
+texture = ExtResource("49_par")
+hframes = 2
+script = ExtResource("50_pargd")
+fly_speed = 26.0
+
+[node name="Parrot2" type="Sprite2D" parent="ParallaxBackground/MidJungleLayer"]
+position = Vector2(315, 38)
+texture = ExtResource("49_par")
+hframes = 2
+script = ExtResource("50_pargd")
+fly_speed = 32.0
+
+[node name="Parrot3" type="Sprite2D" parent="ParallaxBackground/MidJungleLayer"]
+position = Vector2(210, 28)
+texture = ExtResource("49_par")
+hframes = 2
+script = ExtResource("50_pargd")
+fly_speed = 29.0
+
+[node name="UndergrowthLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.45, 0.18)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Undergrowth" type="Sprite2D" parent="ParallaxBackground/UndergrowthLayer"]
+position = Vector2(240, 128)
+texture = ExtResource("21_jug")
+
+[node name="AtmosphereLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.55, 0.20)
+motion_mirroring = Vector2(480, 0)
+
+[node name="JungleParticles" type="Node2D" parent="ParallaxBackground/AtmosphereLayer"]
+script = ExtResource("48_jpart")
+
+[node name="LevelDecor" type="Node2D" parent="."]
+
+[node name="HillMedium1" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(-55, -13)
+texture = ExtResource("8_hill_m")
+
+[node name="HillSmall1" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(115, -8)
+texture = ExtResource("7_hill_s")
+
+[node name="TreeLarge1" type="Node2D" parent="LevelDecor"]
+position = Vector2(-92, 2)
+
+[node name="Trunk" type="Sprite2D" parent="LevelDecor/TreeLarge1"]
+position = Vector2(0, -34)
+texture = ExtResource("9_trunk_l")
+
+[node name="Leaves" type="Sprite2D" parent="LevelDecor/TreeLarge1"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(0, -74)
+texture = ExtResource("10_leaves_l")
+
+[node name="TreeSmall1" type="Node2D" parent="LevelDecor"]
+position = Vector2(64, 1)
+
+[node name="Trunk" type="Sprite2D" parent="LevelDecor/TreeSmall1"]
+position = Vector2(0, -26)
+texture = ExtResource("11_trunk_s")
+
+[node name="Leaves" type="Sprite2D" parent="LevelDecor/TreeSmall1"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(0, -58)
+texture = ExtResource("12_leaves_s")
+
+[node name="TreeLargeCliff" type="Node2D" parent="LevelDecor"]
+position = Vector2(722, -131)
+
+[node name="Trunk" type="Sprite2D" parent="LevelDecor/TreeLargeCliff"]
+position = Vector2(0, -34)
+texture = ExtResource("9_trunk_l")
+
+[node name="Leaves" type="Sprite2D" parent="LevelDecor/TreeLargeCliff"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(0, -74)
+texture = ExtResource("10_leaves_l")
+
+[node name="TreeSmallCliff" type="Node2D" parent="LevelDecor"]
+position = Vector2(842, -125)
+
+[node name="Trunk" type="Sprite2D" parent="LevelDecor/TreeSmallCliff"]
+position = Vector2(0, -26)
+texture = ExtResource("11_trunk_s")
+
+[node name="Leaves" type="Sprite2D" parent="LevelDecor/TreeSmallCliff"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(0, -58)
+texture = ExtResource("12_leaves_s")
+
+[node name="Bush1" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(-32, -5)
+texture = ExtResource("13_bush")
+
+[node name="Bush2" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(148, -4)
+texture = ExtResource("13_bush")
+
+[node name="BushCliff" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(677, -133)
+texture = ExtResource("13_bush")
+
+[node name="Tuft1" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(28, -4)
+texture = ExtResource("14_tuft")
+
+[node name="Tuft2" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(120, -4)
+texture = ExtResource("14_tuft")
+
+[node name="TuftCliff" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(772, -133)
+texture = ExtResource("14_tuft")
+
+
+[node name="Monstera1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(-122, -5)
+texture = ExtResource("51_mon")
+
+[node name="ExoticRed1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(-42, -8)
+texture = ExtResource("53_redp")
+
+[node name="Fern1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(22, -4)
+texture = ExtResource("52_fern")
+
+[node name="Monstera2" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(92, -12)
+texture = ExtResource("51_mon")
+
+[node name="ExoticRed2" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(128, -5)
+texture = ExtResource("53_redp")
+
+[node name="FernCliff1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(652, -135)
+texture = ExtResource("52_fern")
+
+[node name="MonsteraCliff1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(756, -141)
+texture = ExtResource("51_mon")
+
+[node name="ExoticRedCliff1" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(876, -138)
+texture = ExtResource("53_redp")
+
+
+[node name="TreeRightCliff" type="Node2D" parent="LevelDecor"]
+position = Vector2(1610, -131)
+
+[node name="Trunk" type="Sprite2D" parent="LevelDecor/TreeRightCliff"]
+position = Vector2(0, -34)
+texture = ExtResource("9_trunk_l")
+
+[node name="Leaves" type="Sprite2D" parent="LevelDecor/TreeRightCliff"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(0, -74)
+texture = ExtResource("10_leaves_l")
+
+[node name="BushRightCliff" type="Sprite2D" parent="LevelDecor"]
+position = Vector2(1555, -134)
+texture = ExtResource("13_bush")
+
+[node name="MonsteraRightCliff" type="Sprite2D" parent="LevelDecor"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(1695, -135)
+texture = ExtResource("51_mon")
+
+[node name="WaterPool" type="Area2D" parent="."]
+script = ExtResource("25_water_gd")
+
+[node name="WaterVisual" type="ColorRect" parent="WaterPool"]
+material = SubResource("ShaderMaterial_water")
+offset_left = 170.0
+offset_top = 13.0
+offset_right = 550.0
+offset_bottom = 87.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterPool"]
+position = Vector2(360, 46)
+shape = SubResource("RectangleShape2D_water")
+
+[node name="Seaweed" type="Node2D" parent="."]
+
+[node name="Seaweed1" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(268, 56)
+texture = ExtResource("44_sw1")
+
+[node name="Seaweed2" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(304, 53)
+texture = ExtResource("45_sw2")
+
+[node name="Seaweed3" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(344, 56)
+texture = ExtResource("44_sw1")
+
+[node name="Seaweed4" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(386, 53)
+texture = ExtResource("45_sw2")
+
+[node name="Seaweed5" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(424, 56)
+texture = ExtResource("44_sw1")
+
+[node name="Seaweed6" type="Sprite2D" parent="Seaweed"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(464, 53)
+texture = ExtResource("45_sw2")
+
+[node name="GroundTerrain" type="StaticBody2D" parent="." unique_id=174860892]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundTerrain"]
+polygon = PackedVector2Array(-160, 1, -144, 1, -128, 1, -112, 2, -96, 1, -80, -2, -64, -2, -48, -1, -32, -1, -16, -1, 0, 2, 16, 3, 32, 1, 48, -1, 64, 0, 80, -2, 96, -3, 112, -1, 128, 2, 144, 1, 160, 3, 176, 12, 192, 24, 208, 38, 224, 50, 240, 59, 256, 64, 272, 62, 288, 60, 304, 61, 320, 63, 336, 64, 352, 62, 368, 60, 384, 61, 400, 63, 416, 64, 432, 62, 448, 60, 464, 61, 480, 63, 496, 59, 512, 46, 528, 28, 544, 11, 560, 1, 576, 0, 592, 0, 608, 0, 624, 0, 640, 0, 640, 148, -160, 148)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundTerrain"]
+position = Vector2(240, 66)
+texture = ExtResource("33_gleft")
+
+
+[node name="Reeds" type="Node2D" parent="."]
+
+[node name="ReedL1" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(156, -9)
+texture = ExtResource("55_rtall")
+
+[node name="ReedL2" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(164, -3)
+texture = ExtResource("56_rshort")
+flip_h = true
+
+[node name="ReedL3" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(172, 2)
+texture = ExtResource("57_rblade")
+
+[node name="ReedL4" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(180, 4)
+texture = ExtResource("55_rtall")
+flip_h = true
+
+[node name="ReedR1" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(532, 16)
+texture = ExtResource("57_rblade")
+
+[node name="ReedR2" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_3")
+position = Vector2(540, 3)
+texture = ExtResource("55_rtall")
+flip_h = true
+
+[node name="ReedR3" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_1")
+position = Vector2(548, -1)
+texture = ExtResource("56_rshort")
+
+[node name="ReedR4" type="Sprite2D" parent="Reeds"]
+material = SubResource("ShaderMaterial_sway_2")
+position = Vector2(556, -9)
+texture = ExtResource("55_rtall")
+
+[node name="LilyPad1" type="AnimatableBody2D" parent="."]
+position = Vector2(224, 20)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 0.3
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad1"]
+texture = ExtResource("59_lily_pl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad1"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad1/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+[node name="LilyPad2" type="AnimatableBody2D" parent="."]
+position = Vector2(278, 21)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 1.4
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad2"]
+position = Vector2(0, -2)
+texture = ExtResource("58_lily_fl")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad2"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad2/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+[node name="LilyPad3" type="AnimatableBody2D" parent="."]
+position = Vector2(336, 20)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 2.5
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad3"]
+texture = ExtResource("27_lily_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad3"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad3/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+[node name="LilyPad4" type="AnimatableBody2D" parent="."]
+position = Vector2(392, 21)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 3.6
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad4"]
+position = Vector2(0, -2)
+texture = ExtResource("58_lily_fl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad4"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad4/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+[node name="LilyPad5" type="AnimatableBody2D" parent="."]
+position = Vector2(448, 20)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 4.7
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad5"]
+texture = ExtResource("59_lily_pl")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad5"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad5/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+[node name="LilyPad6" type="AnimatableBody2D" parent="."]
+position = Vector2(482, 21)
+script = ExtResource("26_lily_gd")
+water_pool_path = NodePath("../WaterPool")
+bob_phase = 5.8
+
+[node name="Sprite2D" type="Sprite2D" parent="LilyPad6"]
+texture = ExtResource("27_lily_tex")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad6"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_lily_col")
+
+[node name="Sensor" type="Area2D" parent="LilyPad6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LilyPad6/Sensor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lily_sens")
+
+
+[node name="ChasmFloor" type="Sprite2D" parent="."]
+position = Vector2(1280, 220)
+texture = ExtResource("66_chasm")
+
+[node name="PitChamberFloor" type="StaticBody2D" parent="."]
+position = Vector2(1280, 430)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PitChamberFloor"]
+polygon = PackedVector2Array(-250, -56, -234, -54, -218, -51, -202, -52, -186, -53, -170, -51, -154, -51, -138, -50, -122, -47, -106, -48, -90, -50, -74, -50, -58, -52, -42, -53, -26, -49, -10, -49, 6, -49, 22, -47, 38, -50, 54, -52, 70, -51, 86, -52, 102, -51, 118, -47, 134, -48, 150, -50, 166, -49, 182, -52, 198, -54, 214, -53, 230, -55, 246, -56, 250, -56, 250, 70, -250, 70)
+
+[node name="Sprite2D" type="Sprite2D" parent="PitChamberFloor"]
+texture = ExtResource("67_pfloor")
+
+[node name="CliffWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CliffWall"]
+polygon = PackedVector2Array(604, -124, 628, -129, 652, -129, 676, -128, 700, -128, 724, -132, 748, -133, 772, -131, 796, -131, 820, -128, 844, -127, 868, -130, 892, -131, 916, -132, 940, -133, 964, -129, 988, -127, 1012, -129, 1036, -129, 1060, -126, 1066, -124, 1070, -115, 1063, -90, 1062, -60, 1052, -25, 1069, 10, 1069, 50, 1055, 100, 1066, 150, 1060, 200, 1054, 250, 1065, 300, 1059, 350, 1079, 410, 1087, 480, 554, 480, 554, 3, 573, -6, 588, -14, 604, -24, 616, -34, 622, -45, 630, -68, 625, -88, 614, -104, 604, -120)
+
+[node name="CaveBack" type="Sprite2D" parent="CliffWall"]
+position = Vector2(817, 169)
+texture = ExtResource("60_cback")
+script = ExtResource("62_cdepth")
+
+[node name="CaveDrips" type="Node2D" parent="CliffWall"]
+script = ExtResource("61_cdrip")
+
+[node name="Sprite2D" type="Sprite2D" parent="CliffWall"]
+position = Vector2(817, 169)
+texture = ExtResource("28_cliff")
+
+[node name="Vine1" type="Area2D" parent="."]
+position = Vector2(605, -80)
+script = ExtResource("30_vine_gd")
+vine_height = 88.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Vine1"]
+material = SubResource("ShaderMaterial_vine")
+texture_repeat = 2
+texture = ExtResource("31_vine_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vine1"]
+shape = SubResource("RectangleShape2D_vine")
+
+
+
+[node name="RightCliff" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RightCliff"]
+polygon = PackedVector2Array(1494, -124, 1518, -128, 1542, -129, 1566, -128, 1590, -129, 1614, -133, 1638, -132, 1662, -130, 1686, -130, 1710, -127, 1734, -128, 1758, -132, 1782, -132, 1806, -131, 1830, -131, 1854, -127, 1860, -126, 1860, 480, 1458, 480, 1486, 410, 1484, 350, 1502, 300, 1488, 250, 1498, 200, 1493, 150, 1490, 110, 1503, 60, 1489, 10, 1502, -25, 1505, -60, 1494, -90, 1492, -115)
+
+[node name="RightCaveBack" type="Sprite2D" parent="RightCliff"]
+position = Vector2(1670, 169)
+texture = ExtResource("72_rcback")
+
+[node name="Sprite2D" type="Sprite2D" parent="RightCliff"]
+position = Vector2(1670, 169)
+texture = ExtResource("63_rcliff")
+
+[node name="SuspensionBridge" type="Node2D" parent="."]
+position = Vector2(1062, -125)
+script = ExtResource("64_bridge")
+span_length = 432.0
+plank_count = 33
+sag_amount = 24.0
+
+[node name="AbyssKillZone" type="Area2D" parent="."]
+position = Vector2(1280, 35)
+script = ExtResource("65_abyss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AbyssKillZone"]
+shape = SubResource("RectangleShape2D_abyss")
+
+
+[node name="PitRock1" type="Sprite2D" parent="."]
+position = Vector2(1145, 376)
+texture = ExtResource("73_prock1")
+
+[node name="PitRock2" type="Sprite2D" parent="."]
+position = Vector2(1236, 373)
+texture = ExtResource("74_prock2")
+
+[node name="PitRock3" type="Sprite2D" parent="."]
+position = Vector2(1422, 376)
+texture = ExtResource("73_prock1")
+flip_h = true
+
+[node name="Puddle1" type="Area2D" parent="."]
+position = Vector2(1205, 381)
+script = ExtResource("78_puddle_gd")
+
+[node name="PuddleVisual" type="ColorRect" parent="Puddle1"]
+material = SubResource("ShaderMaterial_puddle_1")
+offset_left = -17.0
+offset_top = -3.0
+offset_right = 17.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puddle1"]
+shape = SubResource("RectangleShape2D_puddle_1")
+
+[node name="Puddle2" type="Area2D" parent="."]
+position = Vector2(1372, 380)
+script = ExtResource("78_puddle_gd")
+
+[node name="PuddleVisual" type="ColorRect" parent="Puddle2"]
+material = SubResource("ShaderMaterial_puddle_2")
+offset_left = -14.0
+offset_top = -3.0
+offset_right = 14.0
+offset_bottom = 3.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puddle2"]
+shape = SubResource("RectangleShape2D_puddle_2")
+
+[node name="CaveEntrance" type="Area2D" parent="."]
+position = Vector2(1280, 335)
+script = ExtResource("69_cgd")
+fade_overlay_path = NodePath("../FadeLayer/FadeOverlay")
+
+[node name="Sprite2D" type="Sprite2D" parent="CaveEntrance"]
+texture = ExtResource("68_cent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CaveEntrance"]
+shape = SubResource("RectangleShape2D_cave")
+
+[node name="PromptLabel" type="Label" parent="CaveEntrance"]
+offset_left = -36.0
+offset_top = -58.0
+offset_right = 36.0
+offset_bottom = -42.0
+theme_override_fonts/font = ExtResource("71_font")
+theme_override_font_sizes/font_size = 9
+text = "[E] Войти"
+horizontal_alignment = 1
+
+[node name="PitMushroom1" type="Area2D" parent="."]
+position = Vector2(1176, 374)
+script = ExtResource("76_mush_gd")
+
+[node name="Sprite2D" type="Sprite2D" parent="PitMushroom1"]
+texture = ExtResource("70_mush")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitMushroom1"]
+shape = SubResource("RectangleShape2D_mush")
+
+[node name="PointLight2D" type="PointLight2D" parent="PitMushroom1"]
+color = Color(0.20, 1, 0.38, 1)
+energy = 1.35
+texture = ExtResource("75_light")
+texture_scale = 3.2
+
+[node name="PromptLabel" type="Label" parent="PitMushroom1"]
+offset_left = -30.0
+offset_top = -24.0
+offset_right = 30.0
+offset_bottom = -10.0
+theme_override_fonts/font = ExtResource("71_font")
+theme_override_font_sizes/font_size = 9
+text = "[F] Взять"
+horizontal_alignment = 1
+
+[node name="Vegetation" type="Node2D" parent="."]
+
+[node name="Grass1" type="Area2D" parent="Vegetation"]
+position = Vector2(-142, -4)
+script = ExtResource("36_plgd")
+sway_phase = 0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass2" type="Area2D" parent="Vegetation"]
+position = Vector2(-126, -4)
+script = ExtResource("36_plgd")
+sway_phase = 0.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRed1" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(-110, -4)
+script = ExtResource("36_plgd")
+sway_phase = 1.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRed1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRed1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass3" type="Area2D" parent="Vegetation"]
+position = Vector2(-96, -4)
+script = ExtResource("36_plgd")
+sway_phase = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass3"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass3"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass4" type="Area2D" parent="Vegetation"]
+position = Vector2(-78, -7)
+script = ExtResource("36_plgd")
+sway_phase = 2.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass4"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass4"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerYellow1" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(-64, -8)
+script = ExtResource("36_plgd")
+sway_phase = 3.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerYellow1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerYellow1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass5" type="Area2D" parent="Vegetation"]
+position = Vector2(-48, -6)
+script = ExtResource("36_plgd")
+sway_phase = 3.7
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass5"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass5"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass6" type="Area2D" parent="Vegetation"]
+position = Vector2(-34, -6)
+script = ExtResource("36_plgd")
+sway_phase = 4.2
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass6"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass6"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRed2" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(-20, -7)
+script = ExtResource("36_plgd")
+sway_phase = 4.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRed2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRed2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass7" type="Area2D" parent="Vegetation"]
+position = Vector2(-4, -4)
+script = ExtResource("36_plgd")
+sway_phase = 5.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass7"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass7"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass8" type="Area2D" parent="Vegetation"]
+position = Vector2(10, -2)
+script = ExtResource("36_plgd")
+sway_phase = 6.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass8"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass8"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerYellow2" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(24, -4)
+script = ExtResource("36_plgd")
+sway_phase = 6.6
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerYellow2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerYellow2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass9" type="Area2D" parent="Vegetation"]
+position = Vector2(38, -5)
+script = ExtResource("36_plgd")
+sway_phase = 7.2
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass9"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass9"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass10" type="Area2D" parent="Vegetation"]
+position = Vector2(52, -5)
+script = ExtResource("36_plgd")
+sway_phase = 7.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass10"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass10"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass11" type="Area2D" parent="Vegetation"]
+position = Vector2(72, -6)
+script = ExtResource("36_plgd")
+sway_phase = 8.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass11"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass11"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRed3" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(86, -8)
+script = ExtResource("36_plgd")
+sway_phase = 9.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRed3"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRed3"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass12" type="Area2D" parent="Vegetation"]
+position = Vector2(100, -7)
+script = ExtResource("36_plgd")
+sway_phase = 1.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass12"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass12"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass13" type="Area2D" parent="Vegetation"]
+position = Vector2(118, -4)
+script = ExtResource("36_plgd")
+sway_phase = 2.3
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass13"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass13"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerYellow3" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(132, -4)
+script = ExtResource("36_plgd")
+sway_phase = 3.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerYellow3"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerYellow3"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Grass14" type="Area2D" parent="Vegetation"]
+position = Vector2(146, -4)
+script = ExtResource("36_plgd")
+sway_phase = 4.9
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/Grass14"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/Grass14"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRed4" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(692, -133)
+script = ExtResource("36_plgd")
+sway_phase = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRed4"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRed4"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff1" type="Area2D" parent="Vegetation"]
+position = Vector2(737, -138)
+script = ExtResource("36_plgd")
+sway_phase = 2.7
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff2" type="Area2D" parent="Vegetation"]
+position = Vector2(762, -136)
+script = ExtResource("36_plgd")
+sway_phase = 3.9
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff2"]
+shape = SubResource("RectangleShape2D_plant")
+
+
+[node name="GrassCliff3" type="Area2D" parent="Vegetation"]
+position = Vector2(632, -133)
+script = ExtResource("36_plgd")
+sway_phase = 0.7
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff3"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff3"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerYellowCliff1" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(654, -135)
+script = ExtResource("36_plgd")
+sway_phase = 1.9
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerYellowCliff1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerYellowCliff1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff4" type="Area2D" parent="Vegetation"]
+position = Vector2(678, -133)
+script = ExtResource("36_plgd")
+sway_phase = 2.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff4"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff4"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff5" type="Area2D" parent="Vegetation"]
+position = Vector2(712, -135)
+script = ExtResource("36_plgd")
+sway_phase = 3.6
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff5"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff5"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRedCliff2" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(752, -138)
+script = ExtResource("36_plgd")
+sway_phase = 4.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRedCliff2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRedCliff2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff6" type="Area2D" parent="Vegetation"]
+position = Vector2(786, -136)
+script = ExtResource("36_plgd")
+sway_phase = 5.2
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff6"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff6"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerYellowCliff2" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(806, -136)
+script = ExtResource("36_plgd")
+sway_phase = 6.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerYellowCliff2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerYellowCliff2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff7" type="Area2D" parent="Vegetation"]
+position = Vector2(832, -131)
+script = ExtResource("36_plgd")
+sway_phase = 0.9
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff7"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff7"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff8" type="Area2D" parent="Vegetation"]
+position = Vector2(864, -135)
+script = ExtResource("36_plgd")
+sway_phase = 2.2
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff8"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff8"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerRedCliff3" type="Area2D" parent="Vegetation" groups=["flowers"]]
+position = Vector2(890, -137)
+script = ExtResource("36_plgd")
+sway_phase = 3.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerRedCliff3"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerRedCliff3"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff9" type="Area2D" parent="Vegetation"]
+position = Vector2(918, -137)
+script = ExtResource("36_plgd")
+sway_phase = 4.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff9"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff9"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassCliff10" type="Area2D" parent="Vegetation"]
+position = Vector2(946, -137)
+script = ExtResource("36_plgd")
+sway_phase = 5.7
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassCliff10"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassCliff10"]
+shape = SubResource("RectangleShape2D_plant")
+
+
+[node name="GrassExt1" type="Area2D" parent="Vegetation"]
+position = Vector2(982, -132)
+script = ExtResource("36_plgd")
+sway_phase = 1.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassExt1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassExt1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerExt1" type="Area2D" parent="Vegetation"]
+position = Vector2(1014, -135)
+script = ExtResource("36_plgd")
+sway_phase = 2.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerExt1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerExt1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassExt2" type="Area2D" parent="Vegetation"]
+position = Vector2(1038, -134)
+script = ExtResource("36_plgd")
+sway_phase = 3.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassExt2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassExt2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassR1" type="Area2D" parent="Vegetation"]
+position = Vector2(1528, -133)
+script = ExtResource("36_plgd")
+sway_phase = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassR1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("37_pg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassR1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerR1" type="Area2D" parent="Vegetation"]
+position = Vector2(1578, -134)
+script = ExtResource("36_plgd")
+sway_phase = 1.8
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerR1"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("40_pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerR1"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="GrassR2" type="Area2D" parent="Vegetation"]
+position = Vector2(1645, -136)
+script = ExtResource("36_plgd")
+sway_phase = 3.1
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/GrassR2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("38_pg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/GrassR2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="FlowerR2" type="Area2D" parent="Vegetation"]
+position = Vector2(1720, -133)
+script = ExtResource("36_plgd")
+sway_phase = 4.4
+
+[node name="Sprite2D" type="Sprite2D" parent="Vegetation/FlowerR2"]
+material = SubResource("ShaderMaterial_plant")
+texture = ExtResource("39_pfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vegetation/FlowerR2"]
+shape = SubResource("RectangleShape2D_plant")
+
+[node name="Butterflies" type="Node2D" parent="."]
+
+[node name="Butterfly1" type="Sprite2D" parent="Butterflies"]
+position = Vector2(-95, -24)
+texture = ExtResource("42_bfb")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 24.0
+
+[node name="Butterfly2" type="Sprite2D" parent="Butterflies"]
+position = Vector2(-12, -28)
+texture = ExtResource("43_bfo")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 26.0
+
+[node name="Butterfly3" type="Sprite2D" parent="Butterflies"]
+position = Vector2(96, -26)
+texture = ExtResource("42_bfb")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 22.0
+
+[node name="Butterfly4" type="Sprite2D" parent="Butterflies"]
+position = Vector2(178, -20)
+texture = ExtResource("43_bfo")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 25.0
+
+[node name="Butterfly5" type="Sprite2D" parent="Butterflies"]
+position = Vector2(702, -152)
+texture = ExtResource("42_bfb")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 24.0
+
+
+[node name="Butterfly6" type="Sprite2D" parent="Butterflies"]
+position = Vector2(775, -154)
+texture = ExtResource("43_bfo")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 23.0
+
+[node name="Butterfly7" type="Sprite2D" parent="Butterflies"]
+position = Vector2(865, -150)
+texture = ExtResource("42_bfb")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 26.0
+
+[node name="Butterfly8" type="Sprite2D" parent="Butterflies"]
+position = Vector2(925, -156)
+texture = ExtResource("43_bfo")
+hframes = 3
+script = ExtResource("41_bfgd")
+move_speed = 21.0
+
+
+[node name="GnatSwarm" type="Node2D" parent="."]
+position = Vector2(360, 2)
+script = ExtResource("54_gnat")
+swarm_count = 20
+swarm_radius = Vector2(85, 10)
+flee_radius = 44.0
+
+[node name="Player" parent="." unique_id=229188862 instance=ExtResource("1_ig7tw")]
+position = Vector2(1150, 355)
+
+[node name="PitDarkness" type="CanvasModulate" parent="."]
+script = ExtResource("79_pit_dark")
+
+[node name="GlareLayer" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="SunGlare" type="ColorRect" parent="GlareLayer"]
+material = SubResource("ShaderMaterial_sun")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("23_sun_gd")
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 90
+
+[node name="FadeOverlay" type="ColorRect" parent="FadeLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1216870202]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=799920684]
+material = SubResource("ShaderMaterial_mdck7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

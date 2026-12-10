@@ -1,0 +1,576 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bpo1keeev1vwh" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Shader" uid="uid://cyu077uhioxt0" path="res://crt_effect.gdshader" id="2_crt"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_bg_inner_wall.png" id="3_inner"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_hall_wall.png" id="6_hall"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_barrel.png" id="7_barrel"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_crate.png" id="8_crate"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_chain.png" id="9_chain"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_cobweb.png" id="10_web"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_torch.png" id="11_torch"]
+[ext_resource type="Texture2D" path="res://assets/environment/light_radial.png" id="12_light"]
+[ext_resource type="Script" path="res://dungeon_ambient.gd" id="13_amb"]
+[ext_resource type="Script" path="res://dungeon_intro.gd" id="14_intro"]
+[ext_resource type="Script" path="res://dungeon_bunks.gd" id="15_bunks"]
+[ext_resource type="Shader" path="res://cobweb_sway.gdshader" id="16_websh"]
+[ext_resource type="Shader" path="res://draft_sway.gdshader" id="17_draft"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_corridor_vines.png" id="18_vines"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_east_pit.png" id="19_ep"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_tier2_hall.png" id="20_t2"]
+[ext_resource type="Script" path="res://climb_chain.gd" id="21_cchain"]
+[ext_resource type="Shader" path="res://puddle.gdshader" id="22_psh"]
+[ext_resource type="Script" path="res://puddle.gd" id="23_pgd"]
+[ext_resource type="Shader" path="res://chain_pendulum.gdshader" id="24_cpend"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_wood_platform.png" id="25_wplat"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_weapon_rack.png" id="26_wrack"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_guard_table.png" id="27_gtable"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_wall_breach.png" id="28_breach"]
+[ext_resource type="Texture2D" path="res://assets/environment/dungeon_arch_gate.png" id="29_agate"]
+[ext_resource type="Script" path="res://ledge_grab.gd" id="30_lgrab"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_web1"]
+shader = ExtResource("16_websh")
+shader_parameter/sway_speed = 1.6
+shader_parameter/sway_strength = 1.1
+shader_parameter/phase_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_web2"]
+shader = ExtResource("16_websh")
+shader_parameter/sway_speed = 1.9
+shader_parameter/sway_strength = 1.3
+shader_parameter/phase_offset = 2.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vines"]
+shader = ExtResource("17_draft")
+shader_parameter/sway_speed = 2.15
+shader_parameter/sway_strength = 2.3
+shader_parameter/phase_offset = 0.4
+shader_parameter/pixel_size = Vector2(880, 96)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chain1"]
+shader = ExtResource("17_draft")
+shader_parameter/sway_speed = 1.15
+shader_parameter/sway_strength = 1.1
+shader_parameter/phase_offset = 1.1
+shader_parameter/pixel_size = Vector2(36, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chain2"]
+shader = ExtResource("17_draft")
+shader_parameter/sway_speed = 1.35
+shader_parameter/sway_strength = 1.2
+shader_parameter/phase_offset = 2.7
+shader_parameter/pixel_size = Vector2(36, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pend_1"]
+shader = ExtResource("24_cpend")
+shader_parameter/sway_strength = 0.0
+shader_parameter/pixel_size = Vector2(12, 200)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pend_2"]
+shader = ExtResource("24_cpend")
+shader_parameter/sway_strength = 0.0
+shader_parameter/pixel_size = Vector2(36, 220)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pit_water"]
+shader = ExtResource("22_psh")
+shader_parameter/pixel_size = Vector2(120, 12)
+shader_parameter/top_color = Color(0.14, 0.56, 0.48, 0.68)
+shader_parameter/bottom_color = Color(0.05, 0.24, 0.23, 0.78)
+shader_parameter/foam_color = Color(0.72, 0.96, 0.88, 0.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_main"]
+size = Vector2(720, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_pit"]
+size = Vector2(140, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_east"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil_l"]
+size = Vector2(524, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil_m"]
+size = Vector2(588, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil_r"]
+size = Vector2(80, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgrab"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mezz"]
+size = Vector2(124, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wplat"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge_l"]
+size = Vector2(34, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge_r"]
+size = Vector2(26, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_balcony"]
+size = Vector2(60, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2_fl"]
+size = Vector2(444, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2_fm"]
+size = Vector2(148, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2_fr"]
+size = Vector2(384, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2_c"]
+size = Vector2(1200, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(48, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chain_mez"]
+size = Vector2(12, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chain_east"]
+size = Vector2(12, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit_water"]
+size = Vector2(120, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("2_crt")
+shader_parameter/curvature = 6.5
+shader_parameter/vignette_intensity = 0.35
+shader_parameter/black_lift = 0.015
+shader_parameter/chroma_aberration = 1.4
+shader_parameter/edge_fringe_intensity = 0.85
+shader_parameter/edge_sharpness = 0.35
+shader_parameter/scanline_opacity = 0.14
+shader_parameter/scanline_count = 180.0
+shader_parameter/vhs_streaks_opacity = 0.06
+shader_parameter/noise_intensity = 0.025
+shader_parameter/jitter_intensity = 0.45
+
+[node name="Dungeon" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -10
+
+[node name="VoidLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="VoidRect" type="ColorRect" parent="ParallaxBackground/VoidLayer"]
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.05, 1)
+
+[node name="InnerWallLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.68, 0.5)
+motion_mirroring = Vector2(480, 180)
+
+[node name="InnerWall" type="Sprite2D" parent="ParallaxBackground/InnerWallLayer"]
+material = SubResource("CanvasItemMaterial_unshaded")
+position = Vector2(240, 90)
+texture = ExtResource("3_inner")
+
+[node name="DungeonBunks" type="Node2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+script = ExtResource("15_bunks")
+
+[node name="HallWall" type="Sprite2D" parent="."]
+position = Vector2(280, -20)
+texture = ExtResource("6_hall")
+
+[node name="EastPit" type="Sprite2D" parent="."]
+position = Vector2(920, -20)
+texture = ExtResource("19_ep")
+
+[node name="Tier2Hall" type="Sprite2D" parent="."]
+position = Vector2(480, -240)
+texture = ExtResource("20_t2")
+
+[node name="WallBreach" type="Sprite2D" parent="."]
+position = Vector2(588, -252)
+texture = ExtResource("28_breach")
+
+[node name="ArchGate" type="Sprite2D" parent="."]
+position = Vector2(695, -248)
+texture = ExtResource("29_agate")
+
+[node name="WeaponRack1" type="Sprite2D" parent="."]
+position = Vector2(170, -277)
+texture = ExtResource("26_wrack")
+
+[node name="WeaponRack2" type="Sprite2D" parent="."]
+position = Vector2(432, -223)
+texture = ExtResource("26_wrack")
+
+[node name="GuardTable" type="Sprite2D" parent="."]
+position = Vector2(188, -219)
+texture = ExtResource("27_gtable")
+
+[node name="CorridorVines" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_vines")
+position = Vector2(280, -26)
+texture = ExtResource("18_vines")
+
+[node name="EntryCollider" type="StaticBody2D" parent="."]
+
+[node name="SlopePolygon" type="CollisionPolygon2D" parent="EntryCollider"]
+polygon = PackedVector2Array(-160, -16, -124, -12, -88, -2, -40, 14, 10, 24, 80, 24, 80, 96, -160, 96)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(440, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor_main")
+
+[node name="SunkenPitFloor" type="StaticBody2D" parent="."]
+position = Vector2(870, 72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SunkenPitFloor"]
+shape = SubResource("RectangleShape2D_floor_pit")
+
+[node name="EastRoomFloor" type="StaticBody2D" parent="."]
+position = Vector2(1020, 52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastRoomFloor"]
+shape = SubResource("RectangleShape2D_floor_east")
+
+[node name="CeilingLeft" type="StaticBody2D" parent="."]
+position = Vector2(102, -106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingLeft"]
+shape = SubResource("RectangleShape2D_ceil_l")
+
+[node name="CeilingMid" type="StaticBody2D" parent="."]
+position = Vector2(706, -106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingMid"]
+shape = SubResource("RectangleShape2D_ceil_m")
+
+[node name="CeilingRight" type="StaticBody2D" parent="."]
+position = Vector2(1080, -106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingRight"]
+shape = SubResource("RectangleShape2D_ceil_r")
+
+[node name="MezzaninePlatform" type="StaticBody2D" parent="."]
+position = Vector2(344, -29)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MezzaninePlatform"]
+shape = SubResource("RectangleShape2D_mezz")
+one_way_collision = true
+
+[node name="MezzanineLedgeGrab" type="Area2D" parent="."]
+position = Vector2(344, -23)
+script = ExtResource("30_lgrab")
+stand_y = -33.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MezzanineLedgeGrab"]
+shape = SubResource("RectangleShape2D_lgrab")
+
+[node name="ShaftPlat1" type="StaticBody2D" parent="."]
+position = Vector2(378, -74)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShaftPlat1"]
+position = Vector2(0, 7)
+texture = ExtResource("25_wplat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShaftPlat1"]
+shape = SubResource("RectangleShape2D_wplat")
+one_way_collision = true
+
+[node name="ShaftPlat2" type="StaticBody2D" parent="."]
+position = Vector2(396, -118)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShaftPlat2"]
+position = Vector2(0, 7)
+texture = ExtResource("25_wplat")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShaftPlat2"]
+shape = SubResource("RectangleShape2D_wplat")
+one_way_collision = true
+
+[node name="ShaftPlat3" type="StaticBody2D" parent="."]
+position = Vector2(378, -164)
+
+[node name="Sprite2D" type="Sprite2D" parent="ShaftPlat3"]
+position = Vector2(0, 7)
+texture = ExtResource("25_wplat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShaftPlat3"]
+shape = SubResource("RectangleShape2D_wplat")
+one_way_collision = true
+
+[node name="Tier2FloorLeft" type="StaticBody2D" parent="."]
+position = Vector2(142, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2FloorLeft"]
+shape = SubResource("RectangleShape2D_t2_fl")
+
+[node name="Tier2Stairs" type="StaticBody2D" parent="."]
+
+[node name="StairsPoly" type="CollisionPolygon2D" parent="Tier2Stairs"]
+polygon = PackedVector2Array(200, -264, 200, -210, 276, -210)
+one_way_collision = true
+
+[node name="Tier2Balcony" type="StaticBody2D" parent="."]
+position = Vector2(170, -260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2Balcony"]
+shape = SubResource("RectangleShape2D_balcony")
+one_way_collision = true
+
+[node name="Tier2BridgeLeft" type="StaticBody2D" parent="."]
+position = Vector2(565, -211)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2BridgeLeft"]
+shape = SubResource("RectangleShape2D_bridge_l")
+one_way_collision = true
+
+[node name="Tier2BridgeRight" type="StaticBody2D" parent="."]
+position = Vector2(615, -211)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2BridgeRight"]
+shape = SubResource("RectangleShape2D_bridge_r")
+one_way_collision = true
+
+[node name="Tier2FloorMid" type="StaticBody2D" parent="."]
+position = Vector2(486, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2FloorMid"]
+shape = SubResource("RectangleShape2D_t2_fm")
+
+[node name="Tier2FloorRight" type="StaticBody2D" parent="."]
+position = Vector2(808, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2FloorRight"]
+shape = SubResource("RectangleShape2D_t2_fr")
+
+[node name="Tier2Ceil" type="StaticBody2D" parent="."]
+position = Vector2(480, -348)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2Ceil"]
+shape = SubResource("RectangleShape2D_t2_c")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-164, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Tier2LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-144, -260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tier2LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1096, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ClimbChainEast" type="Area2D" parent="."]
+position = Vector2(1020, -100)
+script = ExtResource("21_cchain")
+chain_height = 220.0
+
+[node name="Sprite2D" type="Sprite2D" parent="ClimbChainEast"]
+material = SubResource("ShaderMaterial_pend_2")
+texture_repeat = 2
+texture = ExtResource("9_chain")
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbChainEast"]
+shape = SubResource("RectangleShape2D_chain_east")
+
+[node name="SunkenPitWater" type="Area2D" parent="."]
+position = Vector2(870, 44)
+script = ExtResource("23_pgd")
+
+[node name="PuddleVisual" type="ColorRect" parent="SunkenPitWater"]
+material = SubResource("ShaderMaterial_pit_water")
+offset_left = -60.0
+offset_top = -6.0
+offset_right = 60.0
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SunkenPitWater"]
+shape = SubResource("RectangleShape2D_pit_water")
+
+[node name="DungeonAmbient" type="Node2D" parent="."]
+script = ExtResource("13_amb")
+
+[node name="ChainLeft" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_chain1")
+position = Vector2(-132, -52)
+scale = Vector2(1, 0.6)
+texture = ExtResource("9_chain")
+
+[node name="ChainSill1" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_chain2")
+position = Vector2(36, -6)
+scale = Vector2(1, 0.45)
+texture = ExtResource("9_chain")
+
+[node name="ChainSill2" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_chain1")
+position = Vector2(68, -4)
+scale = Vector2(1, 0.5)
+texture = ExtResource("9_chain")
+
+[node name="ChainLong" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_chain2")
+position = Vector2(236, -46)
+texture = ExtResource("9_chain")
+
+[node name="Cobweb1" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_web1")
+position = Vector2(280, -58)
+texture = ExtResource("10_web")
+
+[node name="Cobweb2" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_web2")
+position = Vector2(400, -14)
+texture = ExtResource("10_web")
+flip_h = true
+
+[node name="CobwebT2" type="Sprite2D" parent="DungeonAmbient"]
+material = SubResource("ShaderMaterial_web1")
+position = Vector2(628, -322)
+texture = ExtResource("10_web")
+
+[node name="Barrel1" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(232, 14)
+texture = ExtResource("7_barrel")
+
+[node name="Crate1" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(254, 17)
+texture = ExtResource("8_crate")
+
+[node name="CrateUpper" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(316, -41)
+texture = ExtResource("8_crate")
+
+[node name="BarrelT2" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(342, -221)
+texture = ExtResource("7_barrel")
+
+[node name="CrateT2" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(456, -218)
+texture = ExtResource("8_crate")
+
+[node name="Torch1" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(-40, -34)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/Torch1"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="Torch2" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(126, -24)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/Torch2"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="Torch3" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(258, -24)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/Torch3"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="Torch4" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(458, -30)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/Torch4"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="TorchT2_1" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(298, -246)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/TorchT2_1"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="TorchT2_2" type="Sprite2D" parent="DungeonAmbient"]
+position = Vector2(645, -246)
+texture = ExtResource("11_torch")
+hframes = 3
+
+[node name="Light" type="PointLight2D" parent="DungeonAmbient/TorchT2_2"]
+position = Vector2(0, -4)
+color = Color(1, 0.68, 0.28, 1)
+energy = 0.92
+texture = ExtResource("12_light")
+texture_scale = 1.65
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(-118, -28)
+
+[node name="DarknessModulate" type="CanvasModulate" parent="."]
+color = Color(0.11, 0.27, 0.14, 1)
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 90
+
+[node name="FadeOverlay" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("14_intro")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
